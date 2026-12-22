@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yearbook - Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #CBD5E1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background effects */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+      top: -150px;
+      right: -150px;
+      filter: blur(50px);
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+      bottom: -100px;
+      left: -100px;
+      filter: blur(50px);
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+      z-index: 1;
+    }
+
+    .login-box {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-weight: 700;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .brand-header p {
+      color: #94A3B8;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #CBD5E1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-with-icon i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748B;
+      font-size: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 16px 16px 50px;
+      border-radius: 12px;
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      background: rgba(15, 23, 42, 0.5);
+      color: white;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    input::placeholder {
+      color: #64748B;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+      background: linear-gradient(90deg, #8B5CF6, #3B82F6);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .login-btn i {
+      font-size: 18px;
+    }
+
+    #msg {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 14px;
+      display: none;
+    }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #FCA5A5;
+    }
+
+    .success-msg {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #86EFAC;
+    }
+
+    .demo-credentials {
+      margin-top: 25px;
+      padding: 15px;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 12px;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      text-align: center;
+    }
+
+    .demo-credentials h4 {
+      color: #CBD5E1;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .credentials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+
+    .credential-item {
+      text-align: center;
+    }
+
+    .credential-item .label {
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+
+    .credential-item .value {
+      color: #CBD5E1;
+      font-weight: 500;
+      background: rgba(59, 130, 246, 0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Loading animation */
+    .loader {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 30px 25px;
+      }
+      
+      .brand-header h1 {
+        font-size: 24px;
+      }
+      
+      .logo {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+      }
+      
+      .credentials {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* Enter key hint */
+    .enter-hint {
+      margin-top: 15px;
+      text-align: center;
+      color: #64748B;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .enter-hint kbd {
+      background: rgba(59, 130, 246, 0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-family: monospace;
+      font-size: 12px;
+    }
+  </style>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <div class="brand-header">
+        <div class="logo">YB</div>
+        <h1>Yearbook Portal</h1>
+        <p>Sign in to access the yearbook dashboard</p>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-with-icon">
+          <i class="fas fa-user"></i>
+          <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-with-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+      </div>
+
+      <button class="login-btn" onclick="login()">
+        <span class="btn-text">Sign In</span>
+        <div class="loader" id="loader"></div>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+
+      <div class="enter-hint">
+        <i class="fas fa-info-circle"></i>
+        Press <kbd>Enter</kbd> to login
+      </div>
+
+      <div id="msg" class="error-msg"></div>
+    </div>
+  </div>
+
+  <script>
+    async function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const msg = document.getElementById('msg');
+      const btnText = document.querySelector('.btn-text');
+      const loader = document.getElementById('loader');
+      const arrowIcon = document.querySelector('.login-btn i');
+      
+      // Clear previous messages
+      msg.style.display = 'none';
+      msg.className = 'error-msg';
+      
+      // Validate inputs
+      if (!username || !password) {
+        msg.textContent = 'Please fill in both username and password';
+        msg.style.display = 'block';
+        return;
+      }
+      
+      // Show loading state
+      btnText.textContent = 'Signing In...';
+      loader.style.display = 'block';
+      arrowIcon.style.display = 'none';
+      
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          // Show success message
+          msg.textContent = 'Login successful! Redirecting...';
+          msg.className = 'success-msg';
+          msg.style.display = 'block';
+          
+          // Store user in sessionStorage
+          sessionStorage.setItem('currentUser', username);
+          
+          // Redirect to yearbook dashboard
+          setTimeout(() => {
+            window.location.href = '/yearbook';
+          }, 1000);
+        } else {
+          // Show error message
+          msg.textContent = data.error || 'Invalid username or password';
+          msg.style.display = 'block';
+          resetButton();
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        msg.textContent = 'Network error. Please check your connection.';
+        msg.style.display = 'block';
+        resetButton();
+      }
+    }
+    
+    function resetButton() {
+      const btnText = document.querySelector('.btn-text');
+      const loader = document.getElementById('loader');
+      const arrowIcon = document.querySelector('.login-btn i');
+      
+      btnText.textContent = 'Sign In';
+      loader.style.display = 'none';
+      arrowIcon.style.display = 'inline-block';
+    }
+    
+    // Enter key support
+    document.getElementById('password').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        login();
+      }
+    });
+    
+    // Enter key support for username field
+    document.getElementById('username').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        document.getElementById('password').focus();
+      }
+    });
+    
+    // Focus username on load
+    document.getElementById('username').focus();
+    
+    // Add some animation on load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelector('.login-box').style.opacity = '0';
+      document.querySelector('.login-box').style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        document.querySelector('.login-box').style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        document.querySelector('.login-box').style.opacity = '1';
+        document.querySelector('.login-box').style.transform = 'translateY(0)';
+      }, 100);
+    });
+  </script>
+</body>
+</html>

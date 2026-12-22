@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yearbook Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --bg-dark: #0F172A;
+  --bg-card: #1E293B;
+  --bg-sidebar: #1E293B;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --accent-blue: #3B82F6;
+  --accent-purple: #8B5CF6;
+  --accent-teal: #06B6D4;
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --border: rgba(148, 163, 184, 0.1);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 30px 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 0 25px 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: white;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+}
+
+.brand-text h1 {
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 3px;
+}
+
+.brand-text p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* Navigation */
+.sidebar-nav {
+  flex: 1;
+  padding: 0 20px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 20px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent-blue);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.1));
+  color: var(--accent-blue);
+  border-left: 3px solid var(--accent-blue);
+}
+
+.nav-item i {
+  font-size: 18px;
+  width: 24px;
+}
+
+.nav-count {
+  margin-left: auto;
+  background: var(--accent-blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 12px;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  margin-left: 280px;
+  padding: 30px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.1));
+}
+
+/* Header */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-left h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-left p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: white;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.user-role {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.logout-btn {
+  padding: 10px 20px;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+/* ===== DASHBOARD CARDS ===== */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.dashboard-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: white;
+}
+
+.card-icon.students { background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal)); }
+.card-icon.add { background: linear-gradient(135deg, var(--accent-purple), #EC4899); }
+.card-icon.stats { background: linear-gradient(135deg, var(--warning), #F97316); }
+
+.card-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.card-value {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-trend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--success);
+}
+
+/* ===== MAIN LAYOUT ===== */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+/* Students Section */
+.students-section {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-header i {
+  color: var(--accent-blue);
+}
+
+.view-all {
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Masonry Grid */
+.masonry-grid {
+  column-count: 3;
+  column-gap: 20px;
+}
+
+.masonry-card {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+  border-radius: 14px;
+  margin-bottom: 20px;
+  break-inside: avoid;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.masonry-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-blue);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+}
+
+.masonry-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.masonry-card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-content h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.card-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent-blue);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn:hover {
+  background: var(--accent-blue);
+  color: white;
+  border-color: var(--accent-blue);
+}
+
+.action-btn.delete:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Add Student Form */
+.form-section {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 30px;
+}
+
+.form-section h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-section i {
+  color: var(--accent-purple);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-control {
+  width: 100%;
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-control::placeholder {
+  color: var(--text-secondary);
+}
+
+textarea.form-control {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.image-preview {
+  width: 100%;
+  height: 200px;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 10px;
+  border: 2px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: rgba(148, 163, 184, 0.2);
+  color: white;
+}
+
+/* ===== MODALS ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid var(--border);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.modal-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: var(--danger);
+  color: white;
+  border-color: var(--danger);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  justify-content: flex-end;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .main-content {
+    margin-left: 0;
+  }
+  
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 101;
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 20px;
+  }
+  
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .masonry-grid {
+    column-count: 1;
+  }
+  
+  .header-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .user-profile {
+    width: 100%;
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.no-data i {
+  font-size: 48px;
+  margin-bottom: 20px;
+  color: var(--accent-blue);
+  opacity: 0.5;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(59, 130, 246, 0.2);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1001;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--accent-blue);
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  display: none;
+}
+</style>
+</head>
+<body>
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-logo">YB</div>
+      <div class="brand-text">
+        <h1>Yearbook</h1>
+        <p>Student Management</p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active">
+      <i class="fas fa-home"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="#" class="nav-item">
+      <i class="fas fa-users"></i>
+      <span>Students</span>
+      <span class="nav-count" id="studentCount">0</span>
+    </a>
+    <a href="#" class="nav-item">
+      <i class="fas fa-chart-bar"></i>
+      <span>Analytics</span>
+    </a>
+    <a href="#" class="nav-item">
+      <i class="fas fa-cog"></i>
+      <span>Settings</span>
+    </a>
+    <a href="#" class="nav-item">
+      <i class="fas fa-question-circle"></i>
+      <span>Help & Support</span>
+    </a>
+  </nav>
+
+  <div style="padding: 20px; margin-top: auto; border-top: 1px solid var(--border);">
+    <div class="user-profile">
+      <div class="user-avatar">A</div>
+      <div class="user-info">
+        <span class="user-name" id="currentUser">Administrator</span>
+        <span class="user-role">System Admin</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Mobile Menu Button -->
+<button class="mobile-menu-btn" id="mobileMenuBtn">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-left">
+      <h2><i class="fas fa-graduation-cap"></i> Yearbook Dashboard</h2>
+      <p>Manage student profiles and yearbook entries</p>
+    </div>
+    <div class="header-right">
+      <div class="user-profile">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="headerUser">Administrator</span>
+          <span class="user-role">System Admin</span>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Dashboard Stats -->
+  <div class="dashboard-cards">
+    <div class="dashboard-card">
+      <div class="card-header">
+        <div class="card-icon students">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>Total Students</h3>
+      </div>
+      <div class="card-value" id="totalStudents">0</div>
+      <div class="card-trend">
+        <i class="fas fa-chart-line"></i>
+        <span>All time records</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="card-header">
+        <div class="card-icon add">
+          <i class="fas fa-user-plus"></i>
+        </div>
+        <h3>Add New</h3>
+      </div>
+      <div class="card-value">+ Add</div>
+      <div class="card-trend">
+        <i class="fas fa-plus-circle"></i>
+        <span>Create new entry</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="card-header">
+        <div class="card-icon stats">
+          <i class="fas fa-chart-pie"></i>
+        </div>
+        <h3>Active</h3>
+      </div>
+      <div class="card-value" id="activeCount">0</div>
+      <div class="card-trend">
+        <i class="fas fa-check-circle"></i>
+        <span>All profiles active</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="content-grid">
+    <!-- Students List -->
+    <section class="students-section">
+      <div class="section-header">
+        <h3><i class="fas fa-user-graduate"></i> Student Profiles</h3>
+        <a href="#" class="view-all">
+          <span>View All</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      
+      <div class="masonry-grid" id="studentsContainer">
+        <!-- Students will be loaded here -->
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading students...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Student Form -->
+    <aside class="form-section">
+      <h3><i class="fas fa-plus-circle"></i> Add New Student</h3>
+      <form id="studentForm" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" class="form-control" placeholder="Juan Dela Cruz" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="motto">Motto / Quote</label>
+          <textarea id="motto" name="motto" class="form-control" placeholder="Write an inspiring motto..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="profile">Profile Picture</label>
+          <input type="file" id="profile" name="profile" class="form-control" accept="image/*">
+        </div>
+        
+        <div class="image-preview" id="imagePreview">
+          <i class="fas fa-image"></i>
+          <span>Image preview will appear here</span>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="clearFormBtn">
+            <i class="fas fa-eraser"></i>
+            <span>Clear</span>
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i>
+            <span>Add Student</span>
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Lightbox for Images -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-edit"></i> Edit Student</h3>
+        <button class="close-btn" id="closeEditModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="editForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" id="editName" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Motto</label>
+          <textarea name="motto" id="editMotto" class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Replace Photo (optional)</label>
+          <input type="file" id="editProfile" name="profile" class="form-control" accept="image/*">
+        </div>
+        <div class="image-preview" id="editImagePreview">
+          <i class="fas fa-image"></i>
+          <span>Current image preview</span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn">
+            <i class="fas fa-times"></i>
+            <span>Cancel</span>
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-trash-alt"></i> Delete Student</h3>
+        <button class="close-btn" id="closeDeleteModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <p style="color: var(--text-secondary); margin-bottom: 25px;" id="deleteMessage">
+        Are you sure you want to delete this student? This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">
+          <i class="fas fa-times"></i>
+          <span>Cancel</span>
+        </button>
+        <button type="button" class="btn btn-primary delete-btn" id="confirmDeleteBtn" style="background: linear-gradient(90deg, var(--danger), #DC2626);">
+          <i class="fas fa-trash-alt"></i>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-check-circle" style="color: var(--success);"></i> Success</h3>
+      </div>
+      <p style="color: var(--text-secondary); margin-bottom: 25px; font-size: 16px;" id="successMessage">
+        Operation completed successfully.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="closeSuccessModal">
+          <i class="fas fa-check"></i>
+          <span>OK</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// DOM Elements
+const studentsContainer = document.getElementById('studentsContainer');
+const studentForm = document.getElementById('studentForm');
+const profileInput = document.getElementById('profile');
+const imagePreview = document.getElementById('imagePreview');
+const clearFormBtn = document.getElementById('clearFormBtn');
+const studentCount = document.getElementById('studentCount');
+const totalStudents = document.getElementById('totalStudents');
+const activeCount = document.getElementById('activeCount');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const logoutBtn = document.getElementById('logoutBtn');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const sidebar = document.querySelector('.sidebar');
+
+// Modals
+const editModal = document.getElementById('editModal');
+const deleteModal = document.getElementById('deleteModal');
+const successModal = document.getElementById('successModal');
+
+// Edit Modal Elements
+const editForm = document.getElementById('editForm');
+const editName = document.getElementById('editName');
+const editMotto = document.getElementById('editMotto');
+const editProfile = document.getElementById('editProfile');
+const editImagePreview = document.getElementById('editImagePreview');
+const closeEditModal = document.getElementById('closeEditModal');
+const cancelEditBtn = document.getElementById('cancelEditBtn');
+
+// Delete Modal Elements
+const deleteMessage = document.getElementById('deleteMessage');
+const closeDeleteModal = document.getElementById('closeDeleteModal');
+const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+// Success Modal Elements
+const successMessage = document.getElementById('successMessage');
+const closeSuccessModal = document.getElementById('closeSuccessModal');
+
+// State
+let editingStudentId = null;
+let deletingStudentId = null;
+
+// ===== INITIALIZATION =====
+document.addEventListener('DOMContentLoaded', () => {
+  // Load current user from session
+  const currentUser = sessionStorage.getItem('currentUser') || 'Administrator';
+  document.getElementById('currentUser').textContent = currentUser;
+  document.getElementById('headerUser').textContent = currentUser;
+  
+  // Check if user is authenticated
+  checkAuth();
+  
+  // Load students
+  loadStudents();
+  
+  // Set up event listeners
+  setupEventListeners();
+});
+
+// ===== AUTH CHECK =====
+async function checkAuth() {
+  try {
+    const res = await fetch('/api/students');
+    if (res.status === 401 || res.status === 403) {
+      window.location.href = '/login';
+    }
+  } catch (error) {
+    console.error('Auth check failed:', error);
+    // Continue loading anyway
+  }
+}
+
+// ===== EVENT LISTENERS SETUP =====
+function setupEventListeners() {
+  // Form submission
+  studentForm.addEventListener('submit', handleAddStudent);
+  
+  // Image preview
+  profileInput.addEventListener('change', () => {
+    const file = profileInput.files[0];
+    if (file) {
+      const url = URL.createObjectURL(file);
+      imagePreview.innerHTML = `<img src="${url}" alt="Preview">`;
+    }
+  });
+  
+  // Clear form
+  clearFormBtn.addEventListener('click', () => {
+    studentForm.reset();
+    imagePreview.innerHTML = '<i class="fas fa-image"></i><span>Image preview will appear here</span>';
+  });
+  
+  // Edit profile image preview
+  editProfile.addEventListener('change', () => {
+    const file = editProfile.files[0];
+    if (file) {
+      const url = URL.createObjectURL(file);
+      editImagePreview.innerHTML = `<img src="${url}" alt="Preview">`;
+    }
+  });
+  
+  // Modal close buttons
+  closeEditModal.addEventListener('click', () => editModal.classList.remove('open'));
+  cancelEditBtn.addEventListener('click', () => editModal.classList.remove('open'));
+  closeDeleteModal.addEventListener('click', () => deleteModal.classList.remove('open'));
+  cancelDeleteBtn.addEventListener('click', () => deleteModal.classList.remove('open'));
+  closeSuccessModal.addEventListener('click', () => successModal.classList.remove('open'));
+  
+  // Edit form submission
+  editForm.addEventListener('submit', handleEditStudent);
+  
+  // Delete confirmation
+  confirmDeleteBtn.addEventListener('click', handleDeleteStudent);
+  
+  // Lightbox close
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('open');
+    lightboxImg.src = '';
+  });
+  
+  // Logout
+  logoutBtn.addEventListener('click', async () => {
+    try {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login';
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  });
+  
+  // Mobile menu toggle
+  mobileMenuBtn.addEventListener('click', () => {
+    sidebar.style.transform = sidebar.style.transform === 'translateX(0px)' 
+      ? 'translateX(-100%)' 
+      : 'translateX(0)';
+  });
+  
+  // Close sidebar when clicking outside on mobile
+  document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 992 && 
+        !sidebar.contains(e.target) && 
+        e.target !== mobileMenuBtn &&
+        sidebar.style.transform === 'translateX(0px)') {
+      sidebar.style.transform = 'translateX(-100%)';
+    }
+  });
+  
+  // Close modals when clicking outside
+  [editModal, deleteModal, successModal].forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+      }
+    });
+  });
+}
+
+// ===== LOAD STUDENTS =====
+async function loadStudents() {
+  studentsContainer.innerHTML = `
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading students...</p>
+    </div>
+  `;
+  
+  try {
+    const res = await fetch('/api/students');
+    if (res.status === 401 || res.status === 403) {
+      window.location.href = '/login';
+      return;
+    }
+    
+    const students = await res.json();
+    
+    // Update counters
+    const count = students.length;
+    studentCount.textContent = count;
+    totalStudents.textContent = count;
+    activeCount.textContent = count;
+    
+    if (students.length === 0) {
+      studentsContainer.innerHTML = `
+        <div class="no-data">
+          <i class="fas fa-user-slash"></i>
+          <h3>No Students Yet</h3>
+          <p>Add your first student to get started!</p>
+        </div>
+      `;
+      return;
+    }
+    
+    // Clear container
+    studentsContainer.innerHTML = '';
+    
+    // Create student cards
+    students.forEach(student => {
+      const card = document.createElement('div');
+      card.className = 'masonry-card';
+      
+      const imageUrl = student.profile_pic 
+        ? '/' + student.profile_pic 
+        : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400&h=300&fit=crop';
+      
+      card.innerHTML = `
+        <img src="${imageUrl}" alt="${student.name || 'Student'}" loading="lazy">
+        <div class="card-content">
+          <h4>${escapeHtml(student.name || 'Unnamed')}</h4>
+          <p>${escapeHtml(student.motto || 'No motto yet...')}</p>
+          <div class="card-actions">
+            <button class="action-btn edit-btn" title="Edit">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="action-btn delete-btn" title="Delete">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+            <button class="action-btn view-btn" title="View Image">
+              <i class="fas fa-expand"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      
+      // Add event listeners
+      const editBtn = card.querySelector('.edit-btn');
+      const deleteBtn = card.querySelector('.delete-btn');
+      const viewBtn = card.querySelector('.view-btn');
+      const img = card.querySelector('img');
+      
+      editBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openEditModal(student);
+      });
+      
+      deleteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDeleteModal(student.id, student.name);
+      });
+      
+      viewBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      });
+      
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      });
+      
+      studentsContainer.appendChild(card);
+    });
+    
+  } catch (error) {
+    console.error('Error loading students:', error);
+    studentsContainer.innerHTML = `
+      <div class="no-data">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>Failed to Load</h3>
+        <p>Please check your connection and try again.</p>
+      </div>
+    `;
+  }
+}
+
+// ===== ADD STUDENT =====
+async function handleAddStudent(e) {
+  e.preventDefault();
+  
+  const submitBtn = studentForm.querySelector('button[type="submit"]');
+  const originalText = submitBtn.innerHTML;
+  
+  try {
+    // Show loading state
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Adding...</span>';
+    submitBtn.disabled = true;
+    
+    const formData = new FormData(studentForm);
+    const res = await fetch('/api/students', {
+      method: 'POST',
+      body: formData
+    });
+    
+    if (res.status === 401 || res.status === 403) {
+      window.location.href = '/login';
+      return;
+    }
+    
+    if (res.ok) {
+      // Show success message
+      successMessage.textContent = 'Student added successfully!';
+      successModal.classList.add('open');
+      
+      // Reset form
+      studentForm.reset();
+      imagePreview.innerHTML = '<i class="fas fa-image"></i><span>Image preview will appear here</span>';
+      
+      // Reload students
+      await loadStudents();
+      
+      // Close success modal after delay
+      setTimeout(() => {
+        successModal.classList.remove('open');
+      }, 2000);
+    } else {
+      const error = await res.text();
+      throw new Error(error);
+    }
+  } catch (error) {
+    console.error('Error adding student:', error);
+    alert('Failed to add student. Please try again.');
+  } finally {
+    // Restore button state
+    submitBtn.innerHTML = originalText;
+    submitBtn.disabled = false;
+  }
+}
+
+// ===== EDIT STUDENT =====
+function openEditModal(student) {
+  editingStudentId = student.id;
+  editName.value = student.name || '';
+  editMotto.value = student.motto || '';
+  
+  // Set image preview
+  const imageUrl = student.profile_pic 
+    ? '/' + student.profile_pic 
+    : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w-400&h=300&fit=crop';
+  
+  editImagePreview.innerHTML = `<img src="${imageUrl}" alt="Current image">`;
+  editProfile.value = null;
+  
+  editModal.classList.add('open');
+}
+
+async function handleEditStudent(e) {
+  e.preventDefault();
+  
+  if (!editingStudentId) return;
+  
+  const submitBtn = editForm.querySelector('button[type="submit"]');
+  const originalText = submitBtn.innerHTML;
+  
+  try {
+    // Show loading state
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+    submitBtn.disabled = true;
+    
+    const formData = new FormData(editForm);
+    const res = await fetch(`/api/students/${editingStudentId}`, {
+      method: 'PUT',
+      body: formData
+    });
+    
+    if (res.status === 401 || res.status === 403) {
+      window.location.href = '/login';
+      return;
+    }
+    
+    if (res.ok) {
+      // Show success message
+      successMessage.textContent = 'Student updated successfully!';
+      successModal.classList.add('open');
+      
+      // Close edit modal
+      editModal.classList.remove('open');
+      
+      // Reload students
+      await loadStudents();
+      
+      // Reset editing ID
+      editingStudentId = null;
+      
+      // Close success modal after delay
+      setTimeout(() => {
+        successModal.classList.remove('open');
+      }, 2000);
+    } else {
+      const error = await res.text();
+      throw new Error(error);
+    }
+  } catch (error) {
+    console.error('Error updating student:', error);
+    alert('Failed to update student. Please try again.');
+  } finally {
+    // Restore button state
+    submitBtn.innerHTML = originalText;
+    submitBtn.disabled = false;
+  }
+}
+
+// ===== DELETE STUDENT =====
+function openDeleteModal(id, name) {
+  deletingStudentId = id;
+  deleteMessage.textContent = `Are you sure you want to delete "${name || 'this student'}"? This action cannot be undone.`;
+  deleteModal.classList.add('open');
+}
+
+async function handleDeleteStudent() {
+  if (!deletingStudentId) return;
+  
+  const deleteBtn = confirmDeleteBtn;
+  const originalText = deleteBtn.innerHTML;
+  
+  try {
+    // Show loading state
+    deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Deleting...</span>';
+    deleteBtn.disabled = true;
+    
+    const res = await fetch(`/api/students/${deletingStudentId}`, {
+      method: 'DELETE'
+    });
+    
+    if (res.status === 401 || res.status === 403) {
+      window.location.href = '/login';
+      return;
+    }
+    
+    if (res.ok) {
+      // Show success message
+      successMessage.textContent = 'Student deleted successfully!';
+      successModal.classList.add('open');
+      
+      // Close delete modal
+      deleteModal.classList.remove('open');
+      
+      // Reload students
+      await loadStudents();
+      
+      // Reset deleting ID
+      deletingStudentId = null;
+      
+      // Close success modal after delay
+      setTimeout(() => {
+        successModal.classList.remove('open');
+      }, 2000);
+    } else {
+      const error = await res.text();
+      throw new Error(error);
+    }
+  } catch (error) {
+    console.error('Error deleting student:', error);
+    alert('Failed to delete student. Please try again.');
+  } finally {
+    // Restore button state
+    deleteBtn.innerHTML = originalText;
+    deleteBtn.disabled = false;
+  }
+}
+
+// ===== UTILITY FUNCTIONS =====
+function escapeHtml(text) {
+  if (!text) return '';
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Auto-close sidebar on mobile when clicking a nav item
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    if (window.innerWidth <= 992) {
+      sidebar.style.transform = 'translateX(-100%)';
+    }
+  });
+});
+</script>
+</body>
+</html>
